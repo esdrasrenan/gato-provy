@@ -1,0 +1,435 @@
+/* Estilo só da demonstração. O que o gato precisa está em src/gato/gato.css. */
+:root {
+  color-scheme: light;
+  --fundo: oklch(0.973 0.004 75);
+  --texto: oklch(0.24 0.015 50);
+  --apoio: oklch(0.47 0.015 55);
+  --cartao: oklch(1 0 0);
+  --trilho: oklch(0.935 0.007 70);
+  --borda: oklch(0.24 0.015 50 / 10%);
+  --gato-fonte: "Inter Variable", system-ui, sans-serif;
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: oklch(0.175 0.006 60);
+  --texto: oklch(0.95 0.005 75);
+  --apoio: oklch(0.72 0.012 70);
+  --cartao: oklch(0.215 0.007 60);
+  --trilho: oklch(0.245 0.008 60);
+  --borda: oklch(1 0 0 / 12%);
+}
+:root,
+[data-cor="amarelo"] {
+  --gato-destaque: #fabb1c;
+  --gato-acento: #fb9d22;
+}
+[data-cor="rosa"] {
+  --gato-destaque: oklch(0.79 0.09 10);
+  --gato-acento: oklch(0.7 0.14 8);
+}
+[data-cor="vermelho"] {
+  --gato-destaque: oklch(0.68 0.175 27);
+  --gato-acento: oklch(0.72 0.15 45);
+}
+[data-cor="azul"] {
+  --gato-destaque: oklch(0.73 0.11 245);
+  --gato-acento: oklch(0.66 0.13 262);
+}
+[data-cor="verde"] {
+  --gato-destaque: oklch(0.74 0.12 155);
+  --gato-acento: oklch(0.68 0.12 175);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+.titulo,
+.cronometro,
+.saudacao,
+.marca {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 18px;
+}
+.rosto {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--gato-destaque);
+}
+.discreto {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+main {
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.abertura {
+  margin: 12px 0 32px;
+  color: var(--apoio);
+  font-size: 18px;
+}
+
+/* Card no computador */
+.card {
+  --fundo-base: 160px;
+  --fundo-direita: 188px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 0 28px 0 0;
+  border-radius: 24px;
+  color: #1e1917;
+}
+.card > .gato-cena {
+  align-self: flex-end;
+}
+.rotulo {
+  position: absolute;
+  top: 20px;
+  left: 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.conteudo {
+  position: relative;
+  align-self: flex-end;
+  padding: 68px 0 28px 28px;
+}
+.titulo {
+  max-width: 12ch;
+  font-size: 44px;
+  line-height: 1.05;
+}
+.card .apoio {
+  margin-top: 8px;
+}
+.cronometro {
+  display: flex;
+  font-size: 84px;
+  line-height: 1;
+}
+.cronometro span {
+  width: 0.66em;
+  text-align: center;
+}
+.cronometro span[data-separador] {
+  width: 0.3em;
+}
+.botao {
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: #1e1917;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+.botao:active {
+  transform: scale(0.97);
+}
+
+/* Card no celular: a cena encosta na borda de cima e não ocupa altura do card. */
+.compacta {
+  --gato-escala: 0.62;
+  --gato-estrela: var(--gato-destaque);
+}
+.topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.topo > div:first-child {
+  padding-bottom: 18px;
+}
+.topo > .gato-cena {
+  margin: 0 -4px 0 -40px;
+}
+.saudacao {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.data {
+  color: var(--apoio);
+  font-size: 14px;
+}
+.compacta .card {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-radius: 20px;
+}
+.compacta .card {
+  --fundo-topo: -22px;
+  --fundo-base: auto;
+  --fundo-direita: 92px;
+  --fundo-raio: 200px;
+}
+.compacta .rotulo {
+  top: 18px;
+  left: 20px;
+}
+.compacta .conteudo {
+  min-height: 244px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 56px 20px 20px;
+}
+.compacta .titulo {
+  font-size: 34px;
+}
+.compacta .cronometro {
+  font-size: 72px;
+}
+
+/* Controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+  margin-top: 28px;
+}
+.escolha {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.escolha legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--apoio);
+  font-size: 14px;
+}
+.escolha > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--trilho);
+}
+.escolha label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.escolha input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.escolha label:has(:checked) {
+  background: var(--cartao);
+  box-shadow: 0 1px 2px oklch(0.2 0.01 60 / 14%);
+}
+.escolha label:has(:focus-visible) {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+.figuras label {
+  width: 36px;
+  padding: 0;
+}
+.figuras .gato {
+  width: 30px;
+}
+:root[data-tema="escuro"] .escolha label:has(:checked) {
+  background: oklch(0.36 0.01 60);
+}
+.amostra {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gato-destaque);
+}
+
+/* Celular */
+.celular {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  align-items: center;
+  gap: 64px;
+  margin-top: 112px;
+}
+h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.celular p {
+  text-wrap: pretty;
+}
+.celular > div:first-child p {
+  max-width: 44ch;
+  margin-top: 14px;
+  color: var(--apoio);
+  font-size: 17px;
+}
+.aparelho {
+  height: 600px;
+  overflow: hidden;
+  padding: 44px 16px 0;
+  border: 3px solid var(--texto);
+  border-bottom: 0;
+  border-radius: 48px 48px 0 0;
+  background: var(--fundo);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.tarefas {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 18px 20px 40px;
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: 0 1px 2px oklch(0.2 0.01 60 / 6%);
+  font-size: 15px;
+}
+.tarefas span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tarefas span::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--apoio);
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .discreto:hover {
+    background: var(--trilho);
+  }
+  .botao:hover {
+    background: #3a312b;
+  }
+  .escolha label:not(:has(:checked)):hover {
+    background: color-mix(in oklab, var(--texto) 7%, transparent);
+  }
+}
+@media (max-width: 959px) {
+  .celular {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .aparelho {
+    width: 390px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 759px) {
+  .barra {
+    padding: 12px 16px;
+  }
+  .discreto {
+    padding: 0 10px;
+  }
+  .marca {
+    font-size: 0;
+  }
+  main {
+    padding: 20px 16px 64px;
+  }
+  .abertura {
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  .escolha label {
+    padding: 0 10px;
+  }
+  .figuras label {
+    width: 48px;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
